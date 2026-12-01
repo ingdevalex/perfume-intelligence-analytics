@@ -7,15 +7,19 @@
 
 ## Estado del Proyecto
 
-🟢 Fase 0 Completada
+✅ Fase 0 - Data Acquisition & Profiling
 
-🟢 Fase 1 Completada
+✅ Fase 1 - Market & Brand Intelligence
 
-⏳ Fase 2 - Perfumer & Consumer Intelligence
+🚧 Fase 2 - Perfumer & Consumer Intelligence
 
 ⏳ Fase 3 - Olfactory Intelligence
 
 Dataset: 42.095 perfumes
+
+Insights generados: 8
+
+Visualizaciones generadas: 9
 
 Fuente: Parfumo TidyTuesday Dataset
 
@@ -34,85 +38,40 @@ El objetivo consiste en transformar más de 42.000 registros de perfumes en cono
 - Tendencias olfativas
 - Evolución histórica de la industria
 
-El proyecto está construido utilizando exclusivamente Python y una arquitectura modular para facilitar la reproducibilidad, escalabilidad y mantenimiento.
-
 ---
 
-# Objetivos
+# Hallazgos Destacados
 
-El proyecto busca responder preguntas como:
+### Mercado
 
-## Mercado
+- Zara lidera el dataset con 772 perfumes registrados.
 
-- ¿Qué marcas dominan el mercado?
-- ¿Cómo evoluciona el número de lanzamientos?
-- ¿Qué concentraciones son las más utilizadas?
+### Evolución Histórica
 
-## Perfumistas
+- La década de 2010 registra el mayor volumen de lanzamientos (13.909 perfumes).
 
-- ¿Qué perfumistas son los más prolíficos?
-- ¿Qué perfumistas consiguen mejores valoraciones?
+### Expansión del Mercado
 
-## Consumidores
+- La década de 2000 presenta la mayor aceleración histórica (+214.62%).
 
-- ¿Qué perfumes reciben mejores ratings?
-- ¿Existe relación entre popularidad y valoración?
+### Consumidores
 
-## Inteligencia Olfativa
+- La correlación entre popularidad y valoración es de solo 0.0897.
 
-- ¿Qué notas aparecen con mayor frecuencia?
-- ¿Qué acordes dominan la perfumería moderna?
-- ¿Cómo han evolucionado las tendencias olfativas?
-- ¿Existen patrones asociados a perfumes altamente valorados?
+### Perfumistas
+
+- Alberto Morillas lidera por volumen creativo.
+- Jacques Guerlain lidera por valoración promedio.
 
 ---
 
 # Dataset
 
-## Nombre
-
-Perfume Dataset
-
-## Repositorio
+## Fuente
 
 https://huggingface.co/datasets/junyeong-nero/perfume-dataset
 
-## Fuente Original
-
-```text
-parfumo_tidytuesday
-```
-
-## Tamaño
-
-```text
-42.095 registros
-```
-
-## Estructura Principal
-
-```text
-source
-source_record_id
-source_url
-brand_name
-perfume_name
-release_year
-concentration
-perfumer
-top_notes
-middle_notes
-base_notes
-main_accords
-description
-rating
-review_count
-reviews
-crawled_at
-raw_file_name
-```
-
-## Hallazgos Iniciales
+## Estadísticas Generales
 
 | Métrica | Valor |
 |----------|----------|
@@ -124,9 +83,25 @@ raw_file_name
 | Año Inicial | 1709 |
 | Año Final | 2024 |
 
+## Variables Principales
+
+```text
+brand_name
+perfume_name
+release_year
+concentration
+perfumer
+top_notes
+middle_notes
+base_notes
+main_accords
+rating
+review_count
+```
+
 ---
 
-# Arquitectura del Proyecto
+# Arquitectura
 
 ```text
 RAW DATA
@@ -155,76 +130,30 @@ REPORTS & VISUALIZATIONS
 
 ---
 
-# Estructura del Repositorio
+# Estructura del Proyecto
 
 ```text
 perfume-intelligence-analytics/
 │
 ├── data/
-│   ├── raw/
-│   │   └── perfume_dataset.parquet
-│   │
-│   └── processed/
-│
 ├── outputs/
 │   ├── charts/
-│   ├── reports/
-│   │   └── data_profile_report.md
 │   ├── tables/
+│   ├── reports/
 │   └── insights/
 │
 ├── src/
-│   ├── __init__.py
-│   │
 │   ├── phase_0/
-│   │   ├── __init__.py
-│   │   ├── verify_dataset.py
-│   │   ├── data_profiling.py
-│   │   ├── data_quality.py
-│   │   └── generate_profile_report.py
-│   │
 │   ├── phase_1/
-│   │   └── __init__.py
-│   │
 │   ├── phase_2/
-│   │   └── __init__.py
-│   │
 │   ├── phase_3/
-│   │   └── __init__.py
-│   │
 │   └── utils/
-│       ├── __init__.py
-│       ├── loader.py
-│       └── download_dataset.py
 │
 ├── initialize_project.bat
-├── main.py
 ├── requirements.txt
 ├── README.md
 └── LICENSE
 ```
-
----
-
-# Automatización del Proyecto
-
-El proyecto incluye un script que genera automáticamente toda la estructura base.
-
-Archivo:
-
-```text
-initialize_project.bat
-```
-
-Características:
-
-✅ Idempotente
-
-✅ No sobrescribe archivos existentes
-
-✅ Compatible con Windows
-
-✅ Prepara la estructura completa para nuevos proyectos
 
 ---
 
@@ -233,13 +162,25 @@ Características:
 ## Objetivos Completados
 
 - Descarga automática del dataset
-- Implementación del loader reutilizable
-- Verificación de integridad
+- Validación e integridad de datos
 - Data profiling
 - Data quality assessment
-- Generación automática de reportes
+- Reportes automatizados
 
 ## Resultados
+
+### Calidad Temporal
+
+```text
+1709 - 2024
+```
+
+### Cobertura de Ratings
+
+```text
+29.321 perfumes valorados
+69.65% de cobertura
+```
 
 ### Calidad de Datos
 
@@ -249,108 +190,8 @@ Características:
 | rating | 12.774 |
 | concentration | 32.300 |
 
-### Calidad Temporal
-
-```text
-1709 - 2024
-```
-
-### Ratings
-
-```text
-29.321 perfumes valorados
-69.65% de cobertura
-```
-
-### Información Olfativa
-
-```text
-top_notes       -> numpy.ndarray
-middle_notes    -> numpy.ndarray
-base_notes      -> numpy.ndarray
-main_accords    -> numpy.ndarray
-```
-
-Lo anterior permite realizar análisis de frecuencia, clustering y redes de notas sin procesos adicionales de limpieza.
-
 ---
 
-# Fase 1 — Market & Brand Intelligence
-
-Estado: ⏳ Pendiente
-
-## Objetivos
-
-- Ranking de marcas
-- Evolución histórica de lanzamientos
-- Distribución por concentración
-- Participación relativa de mercado
-
-## Entregables
-
-```text
-top_brands.csv
-perfumes_by_year.csv
-concentration_distribution.csv
-```
-
----
-
-# Fase 2 — Perfumer & Consumer Intelligence
-
-Estado: ⏳ Pendiente
-
-## Objetivos
-
-- Perfumistas más prolíficos
-- Marcas mejor valoradas
-- Perfumes mejor valorados
-- Relación rating/popularidad
-
-## Entregables
-
-```text
-top_perfumers.csv
-top_rated_perfumes.csv
-brand_ratings.csv
-```
-
----
-
-# Fase 3 — Olfactory Intelligence
-
-Estado: ⏳ Pendiente
-
-## Objetivos
-
-- Notas más utilizadas
-- Notas mejor valoradas
-- Acordes dominantes
-- Tendencias históricas
-- Combinaciones frecuentes
-
-## Entregables
-
-```text
-top_notes.csv
-top_accords.csv
-best_note_combinations.csv
-olfactory_trends.csv
-```
-
----
-
-# Roadmap
-
-## ✅ Fase 0
-
-- Arquitectura inicial
-- Descarga de datos
-- Data profiling
-- Data quality assessment
-- Reporte automatizado
-
-## ⏳ Fase 1
 # Fase 1 — Market & Brand Intelligence ✅
 
 Estado: ✅ Completada
@@ -365,8 +206,6 @@ Comprender la estructura histórica y competitiva del mercado de perfumes.
 
 ### Brand Analysis
 
-Se analizaron las marcas con mayor representación dentro del dataset.
-
 Entregables:
 
 ```text
@@ -375,22 +214,16 @@ top_brands.png
 phase_1_insights.md
 ```
 
-Principales hallazgos:
+Hallazgos:
 
 - Zara lidera el dataset con 772 perfumes.
-- Avon ocupa la segunda posición con 574 perfumes.
-- Bath & Body Works ocupa la tercera posición con 536 perfumes.
-- Las 10 marcas más representadas acumulan 6.773 perfumes.
+- Avon ocupa la segunda posición.
+- Bath & Body Works ocupa la tercera posición.
+- Las 10 marcas principales acumulan 6.773 perfumes.
 
 ---
 
-### Historical Release Analysis
-
-Se analizó la evolución temporal de la industria mediante:
-
-- Lanzamientos por año
-- Lanzamientos por década
-- Crecimiento histórico
+### Historical Analysis
 
 Entregables:
 
@@ -407,147 +240,33 @@ release_growth.png
 
 ---
 
-### Historical Insights
+### Hallazgos Históricos
 
-Insight destacado:
-
-```text
-La década de 2010 representa el mayor volumen
-de lanzamientos registrado en el dataset.
-
-13.909 perfumes fueron lanzados
-durante dicho periodo.
-```
-
----
-
-### Market Expansion
-
-Se identificó el periodo de mayor aceleración histórica del mercado.
-
-Resultado:
+#### Década dominante
 
 ```text
-Década de 2000
+2010s → 13.909 perfumes
 ```
 
-Crecimiento:
+#### Mayor crecimiento histórico
 
 ```text
-214.62%
+2000s → +214.62%
 ```
 
-respecto a la década anterior.
-
----
-
-### Dominancia Moderna
-
-Perfumes lanzados desde el año 2000:
+#### Dominancia moderna
 
 ```text
 26.225 perfumes
 ```
 
-Representan:
+representan:
 
 ```text
 85.86%
 ```
 
-de todos los registros con año de lanzamiento conocido.
-
----
-
-## Archivos Generados
-
-### Tablas
-
-```text
-top_brands.csv
-
-perfumes_by_year.csv
-
-perfumes_by_decade.csv
-
-release_growth.csv
-```
-
-### Visualizaciones
-
-```text
-top_brands.png
-
-perfumes_by_year.png
-
-perfumes_by_decade.png
-
-release_growth.png
-```
-
-### Insights
-
-```text
-phase_1_insights.md
-
-perfumes_by_decade_insights.md
-
-release_growth_insights.md
-```
-
----
-
-## Conclusiones de la Fase
-
-### Hallazgo 1
-
-El ecosistema representado por el dataset está compuesto por más de:
-
-```text
-1.408 marcas
-```
-
----
-
-### Hallazgo 2
-
-La década de:
-
-```text
-2010s
-```
-
-presenta la mayor actividad observada en el dataset.
-
----
-
-### Hallazgo 3
-
-La mayor aceleración histórica ocurrió durante:
-
-```text
-2000s
-```
-
-con un crecimiento de:
-
-```text
-214.62%
-```
-
----
-
-### Hallazgo 4
-
-La perfumería moderna domina claramente el dataset.
-
-Más del:
-
-```text
-85%
-```
-
-de los perfumes registrados pertenecen al siglo XXI.
+de todos los registros con año conocido.
 
 ---
 
@@ -556,10 +275,174 @@ de los perfumes registrados pertenecen al siglo XXI.
 ```text
 ✅ Fase 1 completada
 ```
-## ⏳ Fase 2
 
+---
+
+# Fase 2 — Perfumer & Consumer Intelligence 🚧
+
+Estado: 🚧 En progreso
+
+## Objetivo
+
+Comprender cómo perciben los consumidores las fragancias, identificar las marcas y perfumistas mejor valorados y estudiar la relación entre popularidad y calidad percibida.
+
+---
+
+## Top Rated Perfumes
+
+Entregables:
+
+```text
+top_rated_perfumes.csv
+top_rated_perfumes.png
+```
+
+Hallazgos:
+
+- Guerlain aparece repetidamente entre los perfumes mejor valorados.
+- Las fragancias históricas mantienen una fuerte apreciación.
+- Los perfumes de nicho dominan buena parte del ranking.
+
+---
+
+## Brand Ratings
+
+Entregables:
+
+```text
+brand_ratings.csv
+brand_ratings.png
+brand_ratings_insights.md
+```
+
+Hallazgos:
+
+- Henry Jacques obtuvo la valoración promedio más alta.
+- Ensar Oud, Roja Parfums y Amouage destacan por su consistencia.
+- Cuota de mercado y valoración siguen patrones diferentes.
+
+---
+
+## Top Perfumers
+
+Entregables:
+
+```text
+top_perfumers.csv
+top_perfumers.png
+top_perfumers_insights.md
+```
+
+Hallazgos:
+
+- Alberto Morillas lidera con 461 perfumes.
+- Dominique Ropion, Olivier Cresp y Thierry Wasser aparecen entre los más prolíficos.
+- El dataset incluye tanto individuos como casas de composición.
+
+---
+
+## Top Rated Perfumers
+
+Entregables:
+
+```text
+top_rated_perfumers.csv
+top_rated_perfumers.png
+top_rated_perfumers_insights.md
+```
+
+Hallazgos:
+
+- Jacques Guerlain lidera por valoración promedio.
+- Germaine Cellier, Edmond Roudnitska y François Coty aparecen entre los más apreciados.
+- La productividad y la valoración representan dimensiones distintas.
+
+---
+
+## Rating vs Popularity
+
+Entregables:
+
+```text
+rating_vs_review_count.csv
+rating_vs_review_count.png
+rating_vs_review_count_insights.md
+```
+
+Resultado principal:
+
+```text
+Correlation = 0.0897
+```
+
+Interpretación:
+
+- La popularidad y la valoración presentan una relación extremadamente débil.
+- Los perfumes más populares no son necesariamente los mejor valorados.
+- La satisfacción del consumidor depende de factores diferentes al volumen de reseñas.
+
+---
+
+## Estado
+
+```text
+🚧 Fase 2 en progreso
+```
+
+Pendientes:
+
+- Weighted Rating Models
+- Consumer Segmentation
+- Perfumer-Brand Relationships
+- Consumer Preference Patterns
+
+---
+
+# Fase 3 — Olfactory Intelligence ⏳
+
+## Objetivos
+
+- Notas más utilizadas
+- Notas mejor valoradas
+- Acordes dominantes
+- Tendencias históricas
+- Combinaciones frecuentes
+- Redes olfativas
+
+Entregables previstos:
+
+```text
+top_notes.csv
+top_accords.csv
+best_note_combinations.csv
+olfactory_trends.csv
+```
+
+---
+
+# Roadmap
+
+## ✅ Fase 0
+
+- Data Acquisition
+- Profiling
+- Data Quality Assessment
+
+## ✅ Fase 1
+
+- Top Brands Analysis
+- Historical Analysis
+- Release Growth Analysis
+- Market Intelligence
+
+## 🚧 Fase 2
+
+- Top Rated Perfumes
+- Brand Ratings
+- Top Perfumers
+- Top Rated Perfumers
+- Popularity vs Rating
 - Consumer Intelligence
-- Perfumer Intelligence
 
 ## ⏳ Fase 3
 
@@ -567,8 +450,8 @@ de los perfumes registrados pertenecen al siglo XXI.
 
 ## ⏳ Fase 4
 
-- Dashboard interactivo
-- Storytelling de datos
+- Interactive Dashboard
+- Data Storytelling
 
 ## ⏳ Fase 5
 
@@ -585,10 +468,9 @@ Python
 Pandas
 NumPy
 PyArrow
-FSSpec
-HuggingFace Hub
 Matplotlib
 Seaborn
+HuggingFace Hub
 Git
 GitHub
 ```
@@ -603,25 +485,13 @@ pip install -r requirements.txt
 
 ---
 
-# Ejecutar Descarga
+# Ejecución Principal
 
 ```bash
 python -m src.utils.download_dataset
-```
 
----
-
-# Generar Data Profiling
-
-```bash
 python -m src.phase_0.data_profiling
-```
 
----
-
-# Generar Reporte
-
-```bash
 python -m src.phase_0.generate_profile_report
 ```
 
@@ -629,7 +499,7 @@ python -m src.phase_0.generate_profile_report
 
 # Licencia
 
-Este proyecto está distribuido bajo licencia MIT.
+MIT License
 
 ---
 
@@ -637,4 +507,4 @@ Este proyecto está distribuido bajo licencia MIT.
 
 Ingdevalex
 
-Proyecto enfocado en análisis de datos, inteligencia de mercado e investigación aplicada a la industria de la perfumería.
+Proyecto de análisis de datos orientado a inteligencia de mercado, comportamiento del consumidor e investigación aplicada a la industria global de la perfumería.
