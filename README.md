@@ -1,8 +1,9 @@
 # Perfume Intelligence Analytics
 
-![Status](https://img.shields.io/badge/status-active-success)
+![Status](https://img.shields.io/badge/status-completed-success)
 ![Python](https://img.shields.io/badge/python-3.x-blue)
 ![Dataset](https://img.shields.io/badge/dataset-42k%20perfumes-purple)
+![Version](https://img.shields.io/badge/version-v5.0-success)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
 ## Estado del Proyecto
@@ -15,55 +16,58 @@
 
 ✅ Fase 3 - Olfactory Intelligence
 
-⏳ Fase 4 - Executive Reporting & Visualization
+✅ Fase 4 - Executive Reporting & Visualization
+
+Proyecto finalizado
+
+Versión: v5.0
 
 Dataset: 42.095 perfumes
 
 Fuente: Parfumo TidyTuesday Dataset
 
-Versión actual: v5.0
-
 ---
 
 # Descripción General
 
-Perfume Intelligence Analytics es un proyecto de análisis de datos aplicado a la industria global de la perfumería.
+Perfume Intelligence Analytics es un proyecto de análisis de datos aplicado a la industria de la perfumería.
 
-A partir de más de 42.000 registros se desarrolló una arquitectura analítica para comprender:
+A partir de más de 42.000 registros de perfumes se construyó un flujo analítico completo para estudiar:
 
-- Estructura del mercado
-- Evolución histórica de la industria
-- Preferencias de consumidores
-- Desempeño de marcas
-- Desempeño de perfumistas
+- Mercado de fragancias
+- Evolución histórica
+- Marcas
+- Perfumistas
+- Comportamiento del consumidor
 - Inteligencia olfativa
-- Patrones asociados a perfumes altamente valorados
+
+El proyecto integra análisis exploratorio, inteligencia de mercado, comportamiento del consumidor, patrones olfativos y visualización de resultados.
 
 ---
 
-# Hallazgos Destacados
+# Hallazgos Principales
 
 ### Mercado
 
-- Zara lidera el dataset por volumen de perfumes.
+- Zara lidera por volumen de perfumes.
 - La década de 2010 registra el mayor número de lanzamientos.
-- La década de 2000 presenta la mayor aceleración histórica (+214.62%).
+- La década de 2000 presenta la mayor aceleración de crecimiento.
 - El 85.86% de los perfumes pertenecen al siglo XXI.
 
 ### Consumidor
 
-- Popularidad y valoración presentan una correlación muy baja (0.0897).
+- La correlación entre popularidad y valoración es de 0.0897.
 - Los perfumes más populares no son necesariamente los mejor valorados.
-- Las marcas más presentes no son las mejor valoradas.
+- Las marcas mejor valoradas son distintas de las líderes por volumen.
 
 ### Perfumistas
 
-- Alberto Morillas lidera por volumen creativo.
+- Alberto Morillas lidera por producción.
 - Jacques Guerlain lidera por valoración promedio.
 
 ### Inteligencia Olfativa
 
-- Musk, Bergamot y Sandalwood dominan la perfumería moderna.
+- Musk, Bergamot y Sandalwood dominan el mercado.
 - Floral, Spicy y Sweet son los acordes más frecuentes.
 - White Ambergris, Oud y Grasse Jasmine aparecen repetidamente en perfumes altamente valorados.
 - Los perfumes mejor valorados favorecen perfiles orientales, resinosos, animales y de cuero.
@@ -72,11 +76,11 @@ A partir de más de 42.000 registros se desarrolló una arquitectura analítica 
 
 # Dataset
 
-## Fuente
+Fuente:
 
 https://huggingface.co/datasets/junyeong-nero/perfume-dataset
 
-## Estadísticas Generales
+## Estadísticas
 
 | Métrica | Valor |
 |----------|----------|
@@ -85,8 +89,7 @@ https://huggingface.co/datasets/junyeong-nero/perfume-dataset
 | Marcas Únicas | 1.408 |
 | Columnas | 18 |
 | Cobertura Ratings | 69.65% |
-| Año Inicial | 1709 |
-| Año Final | 2024 |
+| Años Cubiertos | 1709-2024 |
 
 ---
 
@@ -94,26 +97,19 @@ https://huggingface.co/datasets/junyeong-nero/perfume-dataset
 
 ```text
 RAW DATA
-    │
-    ▼
+    ↓
 DOWNLOAD
-    │
-    ▼
+    ↓
 LOAD
-    │
-    ▼
+    ↓
 PROFILING
-    │
-    ▼
+    ↓
 DATA QUALITY
-    │
-    ▼
+    ↓
 ANALYSIS
-    │
-    ▼
+    ↓
 INSIGHTS
-    │
-    ▼
+    ↓
 REPORTS
 ```
 
@@ -147,81 +143,46 @@ perfume-intelligence-analytics/
 
 ---
 
-# Fases del Proyecto
+# Resumen de Fases
 
 ## ✅ Fase 0 — Data Acquisition & Profiling
 
-- Descarga automática del dataset
+- Descarga automática
+- Validación
 - Data profiling
 - Evaluación de calidad
-- Validación e integridad de datos
-
-Resultado:
-
-```text
-Dataset validado y perfilado
-```
-
----
 
 ## ✅ Fase 1 — Market & Brand Intelligence
 
 - Ranking de marcas
 - Evolución histórica
 - Crecimiento del mercado
-- Análisis temporal de lanzamientos
-
-Resultado:
-
-```text
-Estructura competitiva y evolución histórica identificadas
-```
-
----
+- Análisis temporal
 
 ## ✅ Fase 2 — Perfumer & Consumer Intelligence
 
-- Perfumes mejor valorados
-- Marcas mejor valoradas
-- Perfumistas más prolíficos
-- Perfumistas mejor valorados
-- Popularidad vs valoración
-- Weighted ratings
-
-Resultado:
-
-```text
-Patrones de preferencia y comportamiento del consumidor identificados
-```
-
----
+- Top Rated Perfumes
+- Brand Ratings
+- Top Perfumers
+- Top Rated Perfumers
+- Rating vs Popularity
+- Weighted Ratings
 
 ## ✅ Fase 3 — Olfactory Intelligence
 
-- Notas dominantes
-- Acordes dominantes
-- Notas mejor valoradas
-- Acordes mejor valorados
-- Combinaciones olfativas frecuentes
-- Combinaciones olfativas de alto desempeño
-- Firmas olfativas asociadas a excelencia
+- Top Notes
+- Top Accords
+- Best Rated Notes
+- Best Rated Accords
+- Note Cooccurrence
+- Best Rated Note Combinations
+- Successful Olfactory Signature
 
-Resultado:
+## ✅ Fase 4 — Executive Reporting & Visualization
 
-```text
-Patrones olfativos asociados a perfumes altamente valorados identificados
-```
-
----
-
-## ⏳ Fase 4 — Executive Reporting & Visualization
-
-Objetivos:
-
-- Informe ejecutivo consolidado
-- Dashboard interactivo
-- Data storytelling
-- Visualización centralizada de resultados
+- Executive Report
+- Streamlit Dashboard
+- Consolidación de hallazgos
 
 ---
 
@@ -233,7 +194,7 @@ Objetivos:
 Python
 ```
 
-## Procesamiento y Análisis de Datos
+## Procesamiento de Datos
 
 ```text
 Pandas
@@ -256,14 +217,14 @@ Hugging Face Hub
 FSSpec
 ```
 
-## Reportes
+## Documentación y Reportes
 
 ```text
 Markdown
 Pathlib
 ```
 
-## Versionado
+## Control de Versiones
 
 ```text
 Git
@@ -274,8 +235,6 @@ GitHub
 
 # Resultados Generados
 
-Todos los entregables del proyecto se almacenan en:
-
 ```text
 outputs/tables/
 outputs/charts/
@@ -284,34 +243,16 @@ outputs/reports/
 outputs/final_report/
 ```
 
-Informe ejecutivo consolidado:
+Informe ejecutivo:
 
 ```text
 outputs/final_report/perfume_intelligence_report.md
 ```
 
-Dashboard interactivo:
+Dashboard:
 
 ```text
 src/phase_4/streamlit_dashboard.py
-```
-
----
-
-# Roadmap
-
-```text
-✅ Fase 0 - Completada
-
-✅ Fase 1 - Completada
-
-✅ Fase 2 - Completada
-
-✅ Fase 3 - Completada
-
-⏳ Fase 4 - Reporting & Visualization
-
-⏳ Fase 5 - NLP & Recommendation Systems
 ```
 
 ---
@@ -348,4 +289,4 @@ MIT License
 
 Ingdevalex
 
-Proyecto de análisis de datos orientado a inteligencia de mercado, comportamiento del consumidor e inteligencia olfativa aplicada a la industria global de la perfumería.
+Proyecto de análisis de datos e inteligencia olfativa aplicado a la industria global de la perfumería.
