@@ -27,14 +27,15 @@ Versión actual: v5.0
 
 # Descripción General
 
-Perfume Intelligence Analytics es un proyecto de análisis de datos orientado a la industria global de la perfumería.
+Perfume Intelligence Analytics es un proyecto de análisis de datos aplicado a la industria global de la perfumería.
 
-El objetivo consiste en transformar más de 42.000 registros de perfumes en conocimiento accionable sobre:
+A partir de más de 42.000 registros se desarrolló una arquitectura analítica para comprender:
 
-- Mercado de fragancias
-- Marcas
-- Perfumistas
-- Comportamiento del consumidor
+- Estructura del mercado
+- Evolución histórica de la industria
+- Preferencias de consumidores
+- Desempeño de marcas
+- Desempeño de perfumistas
 - Inteligencia olfativa
 - Patrones asociados a perfumes altamente valorados
 
@@ -45,15 +46,15 @@ El objetivo consiste en transformar más de 42.000 registros de perfumes en cono
 ### Mercado
 
 - Zara lidera el dataset por volumen de perfumes.
-- La década de 2010 concentra el mayor número de lanzamientos.
-- La década de 2000 registra la mayor aceleración histórica (+214.62%).
+- La década de 2010 registra el mayor número de lanzamientos.
+- La década de 2000 presenta la mayor aceleración histórica (+214.62%).
 - El 85.86% de los perfumes pertenecen al siglo XXI.
 
 ### Consumidor
 
-- La correlación entre popularidad y valoración es de solo 0.0897.
+- Popularidad y valoración presentan una correlación muy baja (0.0897).
 - Los perfumes más populares no son necesariamente los mejor valorados.
-- Las marcas mejor valoradas son distintas de las marcas con mayor presencia de mercado.
+- Las marcas más presentes no son las mejor valoradas.
 
 ### Perfumistas
 
@@ -62,10 +63,10 @@ El objetivo consiste en transformar más de 42.000 registros de perfumes en cono
 
 ### Inteligencia Olfativa
 
-- Musk, Bergamot y Sandalwood dominan el mercado.
+- Musk, Bergamot y Sandalwood dominan la perfumería moderna.
 - Floral, Spicy y Sweet son los acordes más frecuentes.
-- White Ambergris, Oud y Grasse Jasmine aparecen asociados de forma consistente a perfumes altamente valorados.
-- Los perfumes mejor valorados favorecen estructuras orientales, resinosas, animales y de cuero.
+- White Ambergris, Oud y Grasse Jasmine aparecen repetidamente en perfumes altamente valorados.
+- Los perfumes mejor valorados favorecen perfiles orientales, resinosos, animales y de cuero.
 
 ---
 
@@ -152,8 +153,8 @@ perfume-intelligence-analytics/
 
 - Descarga automática del dataset
 - Data profiling
-- Data quality assessment
-- Reportes automáticos
+- Evaluación de calidad
+- Validación e integridad de datos
 
 Resultado:
 
@@ -168,7 +169,7 @@ Dataset validado y perfilado
 - Ranking de marcas
 - Evolución histórica
 - Crecimiento del mercado
-- Dominancia moderna
+- Análisis temporal de lanzamientos
 
 Resultado:
 
@@ -190,7 +191,7 @@ Estructura competitiva y evolución histórica identificadas
 Resultado:
 
 ```text
-Patrones de preferencia del consumidor identificados
+Patrones de preferencia y comportamiento del consumidor identificados
 ```
 
 ---
@@ -203,7 +204,7 @@ Patrones de preferencia del consumidor identificados
 - Acordes mejor valorados
 - Combinaciones olfativas frecuentes
 - Combinaciones olfativas de alto desempeño
-- Firmas olfativas de éxito
+- Firmas olfativas asociadas a excelencia
 
 Resultado:
 
@@ -220,13 +221,60 @@ Objetivos:
 - Informe ejecutivo consolidado
 - Dashboard interactivo
 - Data storytelling
-- Visualización de hallazgos
+- Visualización centralizada de resultados
+
+---
+
+# Stack Tecnológico
+
+## Lenguaje
+
+```text
+Python
+```
+
+## Procesamiento y Análisis de Datos
+
+```text
+Pandas
+NumPy
+PyArrow
+```
+
+## Visualización
+
+```text
+Matplotlib
+Seaborn
+Streamlit
+```
+
+## Adquisición de Datos
+
+```text
+Hugging Face Hub
+FSSpec
+```
+
+## Reportes
+
+```text
+Markdown
+Pathlib
+```
+
+## Versionado
+
+```text
+Git
+GitHub
+```
 
 ---
 
 # Resultados Generados
 
-Todos los entregables generados por el proyecto se encuentran en:
+Todos los entregables del proyecto se almacenan en:
 
 ```text
 outputs/tables/
@@ -240,6 +288,12 @@ Informe ejecutivo consolidado:
 
 ```text
 outputs/final_report/perfume_intelligence_report.md
+```
+
+Dashboard interactivo:
+
+```text
+src/phase_4/streamlit_dashboard.py
 ```
 
 ---
@@ -262,22 +316,6 @@ outputs/final_report/perfume_intelligence_report.md
 
 ---
 
-# Tecnologías
-
-```text
-Python
-Pandas
-NumPy
-PyArrow
-Matplotlib
-Seaborn
-HuggingFace Hub
-Git
-GitHub
-```
-
----
-
 # Instalación
 
 ```bash
@@ -294,6 +332,8 @@ python -m src.utils.download_dataset
 python -m src.phase_0.data_profiling
 
 python -m src.phase_4.generate_executive_report
+
+python -m streamlit run src/phase_4/streamlit_dashboard.py
 ```
 
 ---
@@ -308,4 +348,4 @@ MIT License
 
 Ingdevalex
 
-Proyecto enfocado en inteligencia de mercado, comportamiento del consumidor e inteligencia olfativa aplicada a la industria global de la perfumería.
+Proyecto de análisis de datos orientado a inteligencia de mercado, comportamiento del consumidor e inteligencia olfativa aplicada a la industria global de la perfumería.
